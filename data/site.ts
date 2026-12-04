@@ -157,3 +157,17 @@ export const faq = [
  * разрешение да бъдат представяни. Празен списък = секцията не се показва.
  */
 export const partners: { name: string; logo: string }[] = [];
+
+/** Регулатор — Съвет за електронни медии (данни от www.cem.bg, декември 2026). */
+export const regulator = {
+  name: "Съвет за електронни медии",
+  short: "СЕМ",
+  url: "https://www.cem.bg/",
+  urlDisplay: "www.cem.bg",
+  address: "гр. София, бул. „Шипченски проход“ № 69",
+  phones: [
+    { display: "02 970 88 10", href: "tel:+35929708810" },
+    { display: "02 970 88 12", href: "tel:+35929708812" },
+  ],
+  email: "office@cem.bg",
+};
