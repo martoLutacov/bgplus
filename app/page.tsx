@@ -5,6 +5,7 @@ import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
 import { Presentation } from "@/components/presentation";
 import { Packages, PriceList, Sponsorships } from "@/components/pricing";
+import { Regulator } from "@/components/regulator";
 import { Providers } from "@/components/providers";
 import { Bento, Statement, Stats } from "@/components/stats-bento";
 import { Faq, Steps } from "@/components/steps-faq";
@@ -58,6 +59,7 @@ export default function Page() {
         <Hero />
         <ZoomText id="stats-title" text="В цяла България." sub="95% национално разпространение и ≈800 000 зрители месечно." />
         <Stats />
+        <Regulator />
         <ZoomText id="predimstva-title" text="Защо БГ+?" sub="Повече от рекламно време. Медиен партньор за Вашия растеж." tone="white" />
         <Bento />
         <ZoomText id="formati-title" text="Рекламни формати." sub="Изберете начина, по който да разкажете своята история." />

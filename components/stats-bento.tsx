@@ -8,7 +8,7 @@ import { Eyebrow, Icon } from "./ui";
 
 export function Stats() {
   return (
-    <section className="bg-black py-24 sm:py-32" aria-labelledby="stats-title">
+    <section className="bg-black pt-24 pb-12 sm:pt-32 sm:pb-16" aria-labelledby="stats-title">
       <div className="container-page">
 
         <Stagger className="mt-16 grid gap-4 sm:grid-cols-3" step={0.12}>
