@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { siteUrl } from "@/data/site";
+import { Footer } from "@/components/contact";
+import { Nav } from "@/components/nav";
+import { Providers } from "@/components/providers";
 
 const title = "Реклама в Национална телевизия БГ+ | Цени, пакети и спонсорство";
 const description =
@@ -9,7 +12,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: { default: title, template: "%s | ТВ БГ+" },
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -36,7 +39,19 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="bg">
-      <body>{children}</body>
+      <body>
+        <Providers>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+          >
+            Към съдържанието
+          </a>
+          <Nav />
+          {children}
+          <Footer />
+        </Providers>
+      </body>
     </html>
   );
 }
