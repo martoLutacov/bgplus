@@ -7,11 +7,10 @@ export const siteUrl = "https://bgplus.bg";
 
 export const contact = {
   name: "Мирослава Мирчева",
-  role: "Реклама и спонсорство",
+  role: "Рекламен и маркетингов консултант",
   phoneDisplay: "0882 260 119",
   phoneHref: "tel:+359882260119",
   phoneIntl: "+359882260119",
-  email: "reklama.rady@gmail.com",
 };
 
 export type NavItem = { href: string; label: string; children?: { href: string; label: string; hint?: string }[] };

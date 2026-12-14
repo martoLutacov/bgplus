@@ -29,7 +29,6 @@ const jsonLd = [
       contactType: "sales",
       name: contact.name,
       telephone: contact.phoneIntl,
-      email: contact.email,
       areaServed: "BG",
       availableLanguage: ["bg"],
     },
