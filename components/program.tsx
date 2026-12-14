@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { programDays, programWeek, type ProgramItem } from "@/data/program";
+import { programDays, type ProgramItem } from "@/data/program";
 import { easeApple, Reveal } from "./motion";
-import { buttonClass, Eyebrow, Icon } from "./ui";
+import { buttonClass, Icon } from "./ui";
 
 const shortDay: Record<string, string> = {
   Понеделник: "Пн",
@@ -104,27 +104,18 @@ export function Program() {
   const mins = useMemo(() => broadcastMinutes(current.items), [current]);
 
   return (
-    <section id="programa" className="bg-black py-24 sm:py-32" aria-labelledby="programa-title">
+    <section id="programa" className="bg-black pb-24 sm:pb-32" aria-label="Седмична програма">
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <Reveal className="max-w-2xl">
-            <Eyebrow>Седмична програма · {programWeek.label}</Eyebrow>
-            <p className="mt-4 text-pretty text-[18px] leading-relaxed text-ink-soft">
-              Предаванията, до които може да стои Вашата реклама. Рекламните блокове са в началото и в края на всяко
-              предаване.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="flex flex-wrap gap-2 text-[12.5px]">
-            {Object.entries(noteStyle).map(([label, cls]) => (
-              <span key={label} className={`rounded-full px-3 py-1 font-medium ring-1 ring-inset ${cls}`}>
-                {label}
-              </span>
-            ))}
-          </Reveal>
-        </div>
+        <Reveal className="flex flex-wrap items-center justify-center gap-2 text-[12.5px]">
+          {Object.entries(noteStyle).map(([label, cls]) => (
+            <span key={label} className={`rounded-full px-3 py-1 font-medium ring-1 ring-inset ${cls}`}>
+              {label}
+            </span>
+          ))}
+        </Reveal>
 
         {/* Дни */}
-        <Reveal delay={0.05} className="mt-12">
+        <Reveal delay={0.05} className="mt-8">
           <div
             role="tablist"
             aria-label="Ден от седмицата"

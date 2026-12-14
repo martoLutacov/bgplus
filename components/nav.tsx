@@ -1,13 +1,42 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { contact, nav, type NavItem } from "@/data/site";
 import { buttonClass, Icon } from "./ui";
 import { easeApple } from "./motion";
 
+const split = (href: string) => {
+  const [path, hash = ""] = href.split("#");
+  return { path: path || "/", hash };
+};
+
+/**
+ * Линк от менюто: в рамките на същата страница става обикновен „#котва“
+ * (плавен скрол през Lenis), към друга страница — Next.js <Link>.
+ */
+function NavLink({ href, ...props }: ComponentProps<"a"> & { href: string }) {
+  const pathname = usePathname();
+  const { path, hash } = split(href);
+  if (path === pathname && hash) return <a href={`#${hash}`} {...props} />;
+  return <Link href={href} {...props} />;
+}
+
+/** Активен ли е линкът: страница без котва = текущата страница; с котва = видимата секция. */
+function useIsActive(activeId: string | null) {
+  const pathname = usePathname();
+  return (href: string) => {
+    const { path, hash } = split(href);
+    if (path !== pathname) return false;
+    return hash ? hash === activeId : true;
+  };
+}
+
 export function Nav() {
   const { scrollY } = useScroll();
+  const pathname = usePathname();
   const [onDark, setOnDark] = useState(true);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -19,7 +48,17 @@ export function Nav() {
 
   useEffect(() => {
     setOnDark(window.scrollY < window.innerHeight - 64);
-    const ids = [...new Set(nav.flatMap((n) => [n.href, ...(n.children ?? []).map((c) => c.href)]).map((h) => h.slice(1)))];
+    setActive(null);
+    setOpen(false);
+    const ids = [
+      ...new Set(
+        nav
+          .flatMap((n) => [n.href, ...(n.children ?? []).map((c) => c.href)])
+          .map(split)
+          .filter((l) => l.path === pathname && l.hash)
+          .map((l) => l.hash),
+      ),
+    ];
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
@@ -31,13 +70,14 @@ export function Nav() {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
   const dark = onDark && !open;
+  const isActive = useIsActive(active);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -50,30 +90,31 @@ export function Nav() {
         }`}
       >
         <nav className="container-page flex h-16 items-center justify-between gap-6" aria-label="Основна навигация">
-          <a href="#top" className="relative flex h-9 w-[60px] shrink-0 items-center" aria-label="ТВ БГ+ — начало">
+          <Link href="/" className="relative flex h-9 w-[60px] shrink-0 items-center" aria-label="ТВ БГ+ — начало">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-light.png"
               alt="TV BG+"
               className="absolute h-9 w-auto"
             />
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {nav.map((item) =>
               item.children ? (
-                <NavDropdown key={item.label} item={item} active={active} />
+                <NavDropdown key={item.label} item={item} isActive={isActive} />
               ) : (
                 <li key={item.href} className="relative">
-                  <a
+                  <NavLink
                     href={item.href}
+                    aria-current={isActive(item.href) && !split(item.href).hash ? "page" : undefined}
                     className={`relative z-10 block rounded-full px-4 py-2 text-[13.5px] font-medium text-white/70 transition-colors duration-300 hover:text-white ${
-                      active === item.href.slice(1) ? "!text-white" : ""
+                      isActive(item.href) ? "!text-white" : ""
                     }`}
                   >
                     {item.label}
-                  </a>
-                  {active === item.href.slice(1) && <ActivePill />}
+                  </NavLink>
+                  {isActive(item.href) && <ActivePill />}
                 </li>
               ),
             )}
@@ -140,29 +181,37 @@ export function Nav() {
                 <motion.li key={item.label} variants={mobileItem} className="border-b border-white/[0.06]">
                   {item.children ? (
                     <div className="py-4">
-                      <p className="text-[26px] font-semibold tracking-headline text-fg">{item.label}</p>
+                      <NavLink
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className={`block text-[26px] font-semibold tracking-headline ${pathname === item.href ? "text-gold-300" : "text-fg"}`}
+                      >
+                        {item.label}
+                      </NavLink>
                       <ul className="mt-2 grid grid-cols-2 gap-2">
                         {item.children.map((c) => (
                           <li key={c.href}>
-                            <a
+                            <NavLink
                               href={c.href}
                               onClick={() => setOpen(false)}
                               className="block rounded-2xl bg-white/[0.06] px-4 py-3 text-[16px] font-medium text-white/85 active:bg-white/10"
                             >
                               {c.label}
-                            </a>
+                            </NavLink>
                           </li>
                         ))}
                       </ul>
                     </div>
                   ) : (
-                    <a
+                    <NavLink
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="block py-4 text-[26px] font-semibold tracking-headline text-fg"
+                      className={`block py-4 text-[26px] font-semibold tracking-headline ${
+                        !split(item.href).hash && pathname === item.href ? "text-gold-300" : "text-fg"
+                      }`}
                     >
                       {item.label}
-                    </a>
+                    </NavLink>
                   )}
                 </motion.li>
               ))}
@@ -195,13 +244,14 @@ function ActivePill() {
 }
 
 /** Падащо меню (напр. „Цени“): отваря се при посочване, клик или фокус от клавиатурата. */
-function NavDropdown({ item, active }: { item: NavItem; active: string | null }) {
+function NavDropdown({ item, isActive: isLinkActive }: { item: NavItem; isActive: (href: string) => boolean }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const children = item.children ?? [];
-  const isActive = children.some((c) => c.href.slice(1) === active);
-  const menuId = `nav-menu-${item.href.slice(1)}`;
+  const isActive = pathname === split(item.href).path;
+  const menuId = `nav-menu-${split(item.href).path.replace(/\W/g, "") || "home"}`;
 
   useEffect(() => {
     if (!open) return;
@@ -263,10 +313,10 @@ function NavDropdown({ item, active }: { item: NavItem; active: string | null })
           >
             <ul className="origin-top rounded-[22px] border border-white/[0.08] bg-[#111114] p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]">
               {children.map((c) => {
-                const here = c.href.slice(1) === active;
+                const here = isLinkActive(c.href);
                 return (
                   <li key={c.href}>
-                    <a
+                    <NavLink
                       href={c.href}
                       onClick={() => setOpen(false)}
                       className={`group flex items-center justify-between gap-3 rounded-2xl px-4 py-3 transition-colors duration-200 hover:bg-white/[0.07] ${
@@ -281,7 +331,7 @@ function NavDropdown({ item, active }: { item: NavItem; active: string | null })
                         name="arrow"
                         className="size-4 shrink-0 text-white/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-gold-300"
                       />
-                    </a>
+                    </NavLink>
                   </li>
                 );
               })}

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 import { media } from "@/data/site";
 import { Reveal } from "./motion";
@@ -58,10 +59,10 @@ export function Presentation() {
         </div>
 
         <Reveal className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row" delay={0.1}>
-          <a href="#cenorazpis" className={buttonClass("light", "!px-7 !py-3.5")}>
+          <Link href="/ceni#cenorazpis" className={buttonClass("light", "!px-7 !py-3.5")}>
             Вижте ценоразписа
             <Icon name="arrow" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </a>
+          </Link>
           <a href="#kontakt" className={buttonClass("outline-light", "!px-7 !py-3.5")}>
             Поискайте медийна презентация
           </a>

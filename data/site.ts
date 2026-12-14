@@ -16,21 +16,21 @@ export const contact = {
 export type NavItem = { href: string; label: string; children?: { href: string; label: string; hint?: string }[] };
 
 export const nav: NavItem[] = [
-  { href: "#predimstva", label: "Предимства" },
-  { href: "#formati", label: "Формати" },
-  { href: "#programa", label: "Програма" },
+  { href: "/#predavaniya", label: "Предавания" },
+  { href: "/#predimstva", label: "Предимства" },
+  { href: "/#formati", label: "Формати" },
+  { href: "/programa", label: "Програма" },
   {
-    href: "#paketi",
+    href: "/ceni",
     label: "Цени",
     children: [
-      { href: "#paketi", label: "Рекламни пакети", hint: "Месечни пакети с излъчвания" },
-      { href: "#kalkulator", label: "Калкулатор", hint: "Сглобете кампанията и вижте цената" },
-      { href: "#sponsorstvo", label: "Спонсорство", hint: "Спонсорство на предавания" },
-      { href: "#cenorazpis", label: "Ценоразпис", hint: "Всички цени на едно място" },
+      { href: "/ceni#paketi", label: "Рекламни пакети", hint: "Месечни пакети с излъчвания" },
+      { href: "/ceni#kalkulator", label: "Калкулатор", hint: "Сглобете кампанията и вижте цената" },
+      { href: "/ceni#sponsorstvo", label: "Спонсорство", hint: "Спонсорство на предавания" },
+      { href: "/ceni#cenorazpis", label: "Ценоразпис", hint: "Всички цени на едно място" },
     ],
   },
-  { href: "#chzv", label: "ЧЗВ" },
-  { href: "#kontakt", label: "Контакт" },
+  { href: "/#chzv", label: "ЧЗВ" },
 ];
 
 /**
