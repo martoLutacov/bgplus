@@ -6,21 +6,32 @@
 export const siteUrl = "https://bgplus.bg";
 
 export const contact = {
-  name: "Радка Тишелова",
-  role: "Рекламен и маркетингов консултант",
-  phoneDisplay: "0878 834 504",
-  phoneHref: "tel:+359878834504",
+  name: "Мирослава Мирчева",
+  role: "Реклама и спонсорство",
+  phoneDisplay: "0882 260 119",
+  phoneHref: "tel:+359882260119",
+  phoneIntl: "+359882260119",
   email: "reklama.rady@gmail.com",
 };
 
-export const nav = [
+export type NavItem = { href: string; label: string; children?: { href: string; label: string; hint?: string }[] };
+
+export const nav: NavItem[] = [
   { href: "#predimstva", label: "Предимства" },
   { href: "#formati", label: "Формати" },
-  { href: "#paketi", label: "Пакети" },
-  { href: "#kalkulator", label: "Калкулатор" },
-  { href: "#sponsorstvo", label: "Спонсорство" },
-  { href: "#cenorazpis", label: "Ценоразпис" },
+  { href: "#programa", label: "Програма" },
+  {
+    href: "#paketi",
+    label: "Цени",
+    children: [
+      { href: "#paketi", label: "Рекламни пакети", hint: "Месечни пакети с излъчвания" },
+      { href: "#kalkulator", label: "Калкулатор", hint: "Сглобете кампанията и вижте цената" },
+      { href: "#sponsorstvo", label: "Спонсорство", hint: "Спонсорство на предавания" },
+      { href: "#cenorazpis", label: "Ценоразпис", hint: "Всички цени на едно място" },
+    ],
+  },
   { href: "#chzv", label: "ЧЗВ" },
+  { href: "#kontakt", label: "Контакт" },
 ];
 
 /**

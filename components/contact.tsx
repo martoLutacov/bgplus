@@ -156,7 +156,7 @@ export function Contact() {
                   aria-hidden
                   className="bg-gold-gradient grid size-16 place-items-center rounded-full text-[22px] font-semibold text-ink"
                 >
-                  РТ
+                  {contact.name.split(" ").map((w) => w[0]).join("")}
                 </div>
                 <div>
                   <p className="text-[24px] font-semibold tracking-headline">{contact.name}</p>

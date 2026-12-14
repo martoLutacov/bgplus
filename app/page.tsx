@@ -4,6 +4,7 @@ import { Formats } from "@/components/formats";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
 import { Presentation } from "@/components/presentation";
+import { Program } from "@/components/program";
 import { Packages, PriceList, Sponsorships } from "@/components/pricing";
 import { Regulator } from "@/components/regulator";
 import { Providers } from "@/components/providers";
@@ -27,7 +28,7 @@ const jsonLd = [
       "@type": "ContactPoint",
       contactType: "sales",
       name: contact.name,
-      telephone: "+359878834504",
+      telephone: contact.phoneIntl,
       email: contact.email,
       areaServed: "BG",
       availableLanguage: ["bg"],
@@ -67,6 +68,8 @@ export default function Page() {
         <Statement />
         <ZoomText id="prezentaciya-title" text="Студиа. Водещи. Доверие." sub="Предавания, които изграждат авторитет." tone="white" />
         <Presentation />
+        <ZoomText id="programa-title" text="Програмата." sub="Какво гледа България тази седмица." />
+        <Program />
         <ZoomText id="paketi-title" text="Вашият бранд. В ефир." sub={`Рекламни пакети от ${formatPrice(minPackage)} на месец.`} />
         <Packages />
         <ZoomText id="kalkulator-title" text="Сглобете кампанията си." sub="Изберете излъчванията и вижте цената веднага." tone="white" />
