@@ -5,8 +5,8 @@ import { inquiryOptions } from "@/data/pricing";
 /**
  * Приема запитване от формата и го препраща към INQUIRY_WEBHOOK_URL
  * (напр. Make, Zapier, n8n, Formspree или собствен CRM endpoint).
- * Ако променливата не е зададена, връща 503 и клиентът отваря
- * имейл приложението с попълнено запитване като резервен вариант.
+ * Ако променливата не е зададена, връща 503 и формата показва
+ * грешка с телефона за контакт.
  */
 export async function POST(req: Request) {
   let body: Partial<Inquiry>;

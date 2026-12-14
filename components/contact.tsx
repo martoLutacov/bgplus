@@ -9,7 +9,7 @@ import { useInquiry } from "./inquiry-context";
 import { easeApple, Reveal } from "./motion";
 import { buttonClass, Icon } from "./ui";
 
-type Status = "idle" | "loading" | "success" | "mailto" | "error";
+type Status = "idle" | "loading" | "success" | "error";
 
 const inputCls =
   "peer w-full rounded-2xl border bg-card px-4 pb-2.5 pt-6 text-[16px] text-fg outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-gold-500 focus:shadow-[0_0_0_4px_rgba(212,178,106,0.2)]";
@@ -51,22 +51,6 @@ function Field({
       </AnimatePresence>
     </div>
   );
-}
-
-function mailtoHref(d: Inquiry, serviceLabel: string) {
-  const body = [
-    `Фирма: ${d.company}`,
-    `Лице за контакт: ${d.name}`,
-    `Телефон: ${d.phone}`,
-    `Имейл: ${d.email}`,
-    `Интерес: ${serviceLabel}`,
-    d.budget ? `Бюджет: ${d.budget}` : "",
-    "",
-    d.message,
-  ]
-    .filter((l) => l !== "")
-    .join("\n");
-  return `mailto:${contact.email}?subject=${encodeURIComponent(`Запитване за реклама — ${d.company}`)}&body=${encodeURIComponent(body)}`;
 }
 
 export function Contact() {
@@ -118,12 +102,6 @@ export function Contact() {
         setStatus("success");
         return;
       }
-      if (res.status === 503 || res.status === 502) {
-        const label = options.find((o) => o.value === data.service)?.label ?? data.service;
-        window.location.href = mailtoHref(data, label);
-        setStatus("mailto");
-        return;
-      }
       setStatus("error");
     } catch {
       setStatus("error");
@@ -154,9 +132,9 @@ export function Contact() {
               <div className="mt-8 flex items-center gap-4">
                 <div
                   aria-hidden
-                  className="bg-gold-gradient grid size-16 place-items-center rounded-full text-[22px] font-semibold text-ink"
+                  className="bg-gold-gradient grid size-16 shrink-0 place-items-center rounded-full text-[22px] font-semibold text-ink"
                 >
-                  РТ
+                  {contact.name.split(" ").map((w) => w[0]).join("")}
                 </div>
                 <div>
                   <p className="text-[24px] font-semibold tracking-headline">{contact.name}</p>
@@ -178,19 +156,6 @@ export function Contact() {
                   </span>
                   <Icon name="arrow" className="ml-auto size-4 text-white/40 transition-transform group-hover:translate-x-1" />
                 </a>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="group flex items-center gap-4 rounded-2xl bg-white/[0.06] p-4 transition-colors hover:bg-white/[0.12]"
-                >
-                  <span className="grid size-11 place-items-center rounded-full bg-white/10 text-gold-300">
-                    <Icon name="mail" className="size-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[12px] text-white/50">Имейл</span>
-                    <span className="block truncate text-[17px] font-medium">{contact.email}</span>
-                  </span>
-                  <Icon name="arrow" className="ml-auto size-4 shrink-0 text-white/40 transition-transform group-hover:translate-x-1" />
-                </a>
               </div>
 
               <p className="mt-auto pt-10 text-[14px] leading-relaxed text-white/50">
@@ -202,7 +167,7 @@ export function Contact() {
           {/* Форма */}
           <Reveal className="rounded-[32px] bg-mist p-6 sm:p-10" delay={0.08}>
             <AnimatePresence mode="wait">
-              {status === "success" || status === "mailto" ? (
+              {status === "success" ? (
                 <motion.div
                   key="done"
                   initial={{ opacity: 0, scale: 0.96 }}
@@ -217,15 +182,13 @@ export function Contact() {
                     transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 }}
                     className="bg-gold-gradient grid size-20 place-items-center rounded-full text-ink"
                   >
-                    <Icon name={status === "success" ? "check" : "mail"} className="size-9" />
+                    <Icon name="check" className="size-9" />
                   </motion.div>
                   <h3 className="mt-8 text-[28px] font-semibold tracking-headline">
-                    {status === "success" ? "Благодарим Ви!" : "Почти готово"}
+                    Благодарим Ви!
                   </h3>
                   <p className="mt-3 max-w-sm text-[16px] leading-relaxed text-ink-soft">
-                    {status === "success"
-                      ? "Запитването е изпратено. Ще се свържем с Вас до един работен ден с персонално предложение."
-                      : "Отворихме имейл приложението Ви с попълнено запитване — остава само да натиснете „Изпрати“."}
+                    Запитването е изпратено. Ще се свържем с Вас до един работен ден с персонално предложение.
                   </p>
                   <button
                     type="button"
@@ -426,9 +389,6 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           <a href={contact.phoneHref} className="hover:text-fg">
             {contact.phoneDisplay}
-          </a>
-          <a href={`mailto:${contact.email}`} className="hover:text-fg">
-            {contact.email}
           </a>
           <a href="https://bgplus.bg" className="hover:text-fg">
             bgplus.bg
