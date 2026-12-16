@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 import { siteUrl } from "@/data/site";
 import { Footer } from "@/components/contact";
+import { HolidayDecor, HolidayGreeting } from "@/components/holiday"; // коледна украса — вкл./изкл. в data/holiday.ts
 import { Nav } from "@/components/nav";
 import { Providers } from "@/components/providers";
 
@@ -49,7 +50,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <Nav />
           {children}
+          <HolidayGreeting />
           <Footer />
+          <HolidayDecor />
         </Providers>
       </body>
     </html>
